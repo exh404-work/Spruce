@@ -1313,7 +1313,7 @@ class ScrimCog(GroupCog, name="scrim", group_name="scrim", command_attrs={"help"
         _time = int(self.time.now().timestamp())
         _count = 0
         _scrims = ScrimModel._cache.values()
-        for _scrim in _scrims:
+        for _scrim in list(_scrims):
             if all([
                 _scrim.status is False,
                 not _scrim.cleared,
