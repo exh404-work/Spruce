@@ -42,11 +42,8 @@ class Activities:
     
 
     async def update_activity(self):
-        activity = self.get_activity()
-        if not self.bot.is_ready():
-            return
-        
-        await self.bot.change_presence(activity=activity)
-        await self.bot.sleep(30)  # Wait for 10 seconds before changing the activity again
-        await self.update_activity()  # Recursively call to keep updating the activity
-
+        await self.bot.wait_until_ready()
+        while not self.bot.is_closed():
+            activity = self.get_activity()
+            await self.bot.change_presence(activity=activity)
+            await self.bot.sleep(30)
